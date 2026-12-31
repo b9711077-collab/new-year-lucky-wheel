@@ -10,29 +10,10 @@
     :root{color-scheme:dark;--bg:#180910;--panel:#2b111b;--panel2:#351522;--gold:#e9bd70;--gold2:#ffdf9a;--red:#9c2637;--green:#1d684e;--ink:#fff1d4;--muted:#d2bda7;--line:#805b48;--danger:#ff9c9c}
     *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#59202d 0,#260e18 46%,#14070d 100%);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Noto Sans TC",sans-serif}
     button,input{font:inherit}button{cursor:pointer;border:1px solid #d7a85d;border-radius:12px;padding:11px 16px;background:linear-gradient(180deg,#f5d28a,#d99e45);color:#35131a;font-weight:800;box-shadow:0 4px 14px #0004}button:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}input{width:100%;min-width:0;padding:12px 13px;border-radius:10px;border:1px solid var(--line);background:#1d0d14;color:var(--ink);outline:none}input:focus{border-color:var(--gold)}
-    .wrap{width:min(1120px,calc(100% - 28px));margin:0 auto;padding:24px 0 40px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #d7a85d55;padding:8px 2px 18px}.brand{display:flex;align-items:center;gap:12px}.brandmark{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#ffe4a3,#b76b28);color:#5a1722;font-size:26px;font-weight:1000;box-shadow:0 0 24px #e9bd7044}.brand h1{font-size:clamp(20px,4vw,28px);margin:0;color:var(--gold2)}.brand small{display:block;color:var(--muted);letter-spacing:.16em;font-size:10px}.pill{border:1px solid #d7a85d88;color:var(--gold2);padding:5px 10px;border-radius:999px;font-size:12px;white-space:nowrap}.hero{padding:24px 2px 18px}.eyebrow{color:var(--gold);letter-spacing:.2em;font-size:11px;font-weight:800}.hero h2{font-size:clamp(25px,5vw,42px);line-height:1.2;margin:8px 0;color:#fff0cf}.hero p{color:var(--muted);margin:8px 0 0}.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);gap:16px;align-items:start}.panel{background:linear-gradient(145deg,#3a1724dd,#24101add);border:1px solid #a8794c88;border-radius:18px;padding:18px;box-shadow:0 16px 40px #0003;margin-bottom:16px}.panel h3{margin:0 0 12px;color:var(--gold2);font-size:19px}.muted{color:var(--muted)}.small{font-size:13px}.status{padding:10px 13px;border-radius:11px;background:#160a10;border:1px solid #8a5c45;color:var(--gold2);margin:10px 0}.join{max-width:560px;margin:16px auto}.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}.statline{display:flex;justify-content:space-between;gap:10px;align-items:center}.balance{font-size:34px;font-weight:900;color:var(--gold2)}.balance small{font-size:14px;color:var(--muted)}.number-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:14px 0}.num-card{background:#190b12;border:1px solid #79523e;border-radius:12px;padding:9px 6px;text-align:center}.num-card strong{display:block;color:var(--gold2);font-size:20px;margin-bottom:5px}.stepper{display:flex;align-items:center;gap:4px}.stepper button{padding:5px 0;flex:0 0 27px;border-radius:8px}.stepper input{text-align:center;padding:6px 2px;font-size:14px}.summary{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #8a5c4566;padding:12px 0;margin-top:8px}.wide{width:100%}.history{width:100%;border-collapse:collapse;font-size:13px}.history th,.history td{padding:8px 5px;border-bottom:1px solid #805b4855;text-align:left}.history th{color:var(--gold2)}.history td:last-child,.history th:last-child{text-align:right}.positive{color:#9de3b7}.negative{color:#ffb0a4}.host-actions{display:flex;flex-wrap:wrap;gap:8px}.host-actions button{flex:1;min-width:120px}.host-actions .danger-action{background:linear-gradient(180deg,#f0b0a7,#c85a54);border-color:#e18b7d;color:#301019}    .wheelbox{display:grid;place-items:center;padding:20px 0 28px;perspective:1100px}
-    .wheel{width:min(78vw,430px);aspect-ratio:1;border-radius:50%;position:relative;isolation:isolate;filter:drop-shadow(0 25px 24px #000c);transform:rotateX(7deg);transform-style:preserve-3d}
-    .wheel:before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse at 28% 18%,#c77a45 0,#8b3d1b 22%,transparent 48%),repeating-conic-gradient(from 7deg,#6b2b12 0deg 7deg,#91451f 8deg 15deg,#54200d 16deg 23deg),radial-gradient(circle at 50% 50%,#9b4d23,#351205 100%);box-shadow:inset 0 0 0 3px #ffe6a4,inset 0 0 0 7px #633016,inset 0 0 0 11px #e4ad5e,inset 0 0 0 15px #48200e,inset 0 0 30px #170601,0 0 0 5px #4b210f,0 0 0 9px #d7a354,0 12px 17px #000b;z-index:0}
-    .wheel:after{content:"";position:absolute;inset:3.5%;border-radius:50%;border:2px solid #ffe2a0;box-shadow:inset 0 0 0 2px #6c3518,0 0 0 2px #6b3518;pointer-events:none;z-index:7}
-    .wheel-rotor{position:absolute;inset:4.5%;border-radius:50%;z-index:2;transform:rotate(0deg);container-type:size;transform-style:preserve-3d;background:radial-gradient(circle at 50% 50%,transparent 0 20%,#e8bd70 20.3% 21.5%,#087044 21.8% 46%,#06472d 47% 49%,#d9a252 49.5% 51%,#4c210e 51.5% 53%,transparent 53.5%),repeating-conic-gradient(from -18deg,#f8d995 0deg .75deg,transparent .9deg 36deg);box-shadow:inset 0 0 24px #03180e,0 3px 7px #000b}
-    .wheel-rotor:before{content:"";position:absolute;inset:22%;border-radius:50%;background:radial-gradient(circle at 35% 28%,#27945a 0,#087044 48%,#034027 100%);box-shadow:inset 0 0 0 3px #e4b968,inset 0 0 0 7px #063b27,inset 0 0 20px #00190e;opacity:.98}
-    .wheel-rotor:after{content:"";position:absolute;inset:4%;border-radius:50%;border:3px solid #e9c477;box-shadow:0 0 0 3px #5a2b12,inset 0 0 0 2px #f6d88e;pointer-events:none}
-    .wood-ring{position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse at 25% 18%,#c47a46 0,#873a1b 24%,transparent 53%),repeating-conic-gradient(from 8deg,#6e2c13 0deg 7deg,#9b4c25 8deg 15deg,#5a220d 16deg 23deg),radial-gradient(circle,#a65c2a,#421807);box-shadow:inset 0 0 0 3px #ffe0a0,inset 0 0 0 7px #4c210f,inset 0 0 0 11px #e0a655,inset 0 0 0 15px #4b210f,inset 0 0 25px #1c0802,0 4px 8px #000a;opacity:.99;z-index:1}
-    .pocket{position:absolute;left:50%;top:50%;width:9.2%;height:11.2%;margin:-5.6% -4.6%;border-radius:3px;display:grid;place-items:center;background:linear-gradient(145deg,var(--pocket-hi),var(--pocket) 58%,#080909);border:1.5px solid #f8d98d;color:#fff8e8;font-weight:950;font-size:clamp(11px,2.7vw,16px);text-shadow:0 2px 3px #000;box-shadow:inset 0 1px 3px #fff9,inset 0 -3px 4px #000a,0 2px 5px #000c;transform:rotate(var(--a)) translateY(-37cqw) rotate(calc(-1 * var(--a)));z-index:3;backface-visibility:hidden}
-    .pocket:nth-child(1){--pocket:#a9232b;--pocket-hi:#e34b3f}.pocket:nth-child(2){--pocket:#151a1b;--pocket-hi:#454b48}.pocket:nth-child(3){--pocket:#a9232b;--pocket-hi:#e34b3f}.pocket:nth-child(4){--pocket:#151a1b;--pocket-hi:#454b48}.pocket:nth-child(5){--pocket:#a9232b;--pocket-hi:#e34b3f}.pocket:nth-child(6){--pocket:#151a1b;--pocket-hi:#454b48}.pocket:nth-child(7){--pocket:#a9232b;--pocket-hi:#e34b3f}.pocket:nth-child(8){--pocket:#151a1b;--pocket-hi:#454b48}.pocket:nth-child(9){--pocket:#a9232b;--pocket-hi:#e34b3f}.pocket:nth-child(10){--pocket:#151a1b;--pocket-hi:#454b48}
-    .hub{position:absolute;left:50%;top:50%;width:22%;height:22%;margin:-11%;border-radius:50%;background:radial-gradient(circle at 30% 23%,#fff4cf 0 5%,#e8b65d 24%,#9d5b25 55%,#4b210e 72%,#e9bd6c 78%,#6c3216 100%);border:4px solid #f4d28a;box-shadow:inset 0 0 10px #fff8,0 6px 14px #000c;z-index:6}
-    .hub:before{content:"";position:absolute;inset:28%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff4cb,#c98735 65%,#633014);box-shadow:0 1px 5px #0009;z-index:2}
-    .hub:after{content:"";position:absolute;left:50%;top:50%;width:175%;height:24%;transform:translate(-50%,-50%) rotate(-18deg);border-radius:99px;background:linear-gradient(180deg,#fff0b0 0,#d99b3d 28%,#8a4b1c 55%,#f5d17c 78%,#9b5b24 100%);border:1px solid #ffe7a3;box-shadow:0 3px 6px #0009;z-index:1}
-    .ball-track{position:absolute;inset:0;border-radius:50%;pointer-events:none;z-index:8}
-    .ball{position:absolute;inset:0;border-radius:50%;transform-origin:center}
-    .ball:after{content:"";position:absolute;top:var(--ball-end-radius,16%);left:calc(50% - 8px);width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 28% 22%,#fff 0 13%,#f8f5ec 28%,#c8c5bd 68%,#696760 100%);border:1px solid #fff9;box-shadow:0 4px 6px #000c,0 0 10px #fff9, inset -2px -2px 3px #7778}
-    .ball.spinning{animation:ballOrbit 6.8s cubic-bezier(.12,.78,.2,1) both}
-    .ball.spinning:after{animation:ballInward 6.8s cubic-bezier(.12,.78,.2,1) both}
-    @keyframes ballOrbit{from{transform:rotate(0deg)}to{transform:rotate(var(--ball-end-angle))}}
-    @keyframes ballInward{from{top:8%}to{top:var(--ball-end-radius,16%)}}
-    @media(max-width:800px){.wheel{width:min(82vw,390px)}}
+    .wrap{width:min(1120px,calc(100% - 28px));margin:0 auto;padding:24px 0 40px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #d7a85d55;padding:8px 2px 18px}.brand{display:flex;align-items:center;gap:12px}.brandmark{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#ffe4a3,#b76b28);color:#5a1722;font-size:26px;font-weight:1000;box-shadow:0 0 24px #e9bd7044}.brand h1{font-size:clamp(20px,4vw,28px);margin:0;color:var(--gold2)}.brand small{display:block;color:var(--muted);letter-spacing:.16em;font-size:10px}.pill{border:1px solid #d7a85d88;color:var(--gold2);padding:5px 10px;border-radius:999px;font-size:12px;white-space:nowrap}.hero{padding:24px 2px 18px}.eyebrow{color:var(--gold);letter-spacing:.2em;font-size:11px;font-weight:800}.hero h2{font-size:clamp(25px,5vw,42px);line-height:1.2;margin:8px 0;color:#fff0cf}.hero p{color:var(--muted);margin:8px 0 0}.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);gap:16px;align-items:start}.panel{background:linear-gradient(145deg,#3a1724dd,#24101add);border:1px solid #a8794c88;border-radius:18px;padding:18px;box-shadow:0 16px 40px #0003;margin-bottom:16px}.panel h3{margin:0 0 12px;color:var(--gold2);font-size:19px}.muted{color:var(--muted)}.small{font-size:13px}.status{padding:10px 13px;border-radius:11px;background:#160a10;border:1px solid #8a5c45;color:var(--gold2);margin:10px 0}.join{max-width:560px;margin:16px auto}.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}.statline{display:flex;justify-content:space-between;gap:10px;align-items:center}.balance{font-size:34px;font-weight:900;color:var(--gold2)}.balance small{font-size:14px;color:var(--muted)}.number-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:14px 0}.num-card{background:#190b12;border:1px solid #79523e;border-radius:12px;padding:9px 6px;text-align:center}.num-card strong{display:block;color:var(--gold2);font-size:20px;margin-bottom:5px}.stepper{display:flex;align-items:center;gap:4px}.stepper button{padding:5px 0;flex:0 0 27px;border-radius:8px}.stepper input{text-align:center;padding:6px 2px;font-size:14px}.summary{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #8a5c4566;padding:12px 0;margin-top:8px}.wide{width:100%}.history{width:100%;border-collapse:collapse;font-size:13px}.history th,.history td{padding:8px 5px;border-bottom:1px solid #805b4855;text-align:left}.history th{color:var(--gold2)}.history td:last-child,.history th:last-child{text-align:right}.positive{color:#9de3b7}.negative{color:#ffb0a4}.host-actions{display:flex;flex-wrap:wrap;gap:8px}.host-actions button{flex:1;min-width:120px}.host-actions .danger-action{background:linear-gradient(180deg,#f0b0a7,#c85a54);border-color:#e18b7d;color:#301019}.wheelbox{display:grid;place-items:center;padding:10px 0 18px}.wheel{width:min(76vw,360px);aspect-ratio:1;border-radius:50%;position:relative;border:15px solid #d6a65a;box-shadow:0 0 0 5px #65331e,inset 0 0 0 5px #f2d18c,inset 0 0 22px #241006;background:radial-gradient(circle at 50% 48%,#a56a28 0 18%,#704018 19% 20%,#d5a653 20% 23%,#17633d 24% 42%,#0d482d 43% 45%,transparent 46%),repeating-conic-gradient(from -18deg,#a9232b 0 34deg,#e5c47d 34deg 36deg,#15191a 36deg 70deg,#e5c47d 70deg 72deg),radial-gradient(circle,#74401d,#3a1b0c)}
+    .pocket{position:absolute;left:50%;top:50%;width:31px;height:34px;margin:-17px;border-radius:3px;display:grid;place-items:center;background:var(--pocket);border:1px solid #d9bd78;color:#fff8e8;font-weight:900;font-size:13px;text-shadow:0 1px 2px #000;box-shadow:inset 0 0 4px #fff3;transform:rotate(var(--a)) translateY(-137px) rotate(calc(-1 * var(--a)))}.hub{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff2c9,#d69c45 60%,#71331e);border:5px solid #f3d28d;z-index:3}.ball-track{position:absolute;inset:0;border-radius:50%;pointer-events:none}.ball{position:absolute;inset:0;border-radius:50%;transform-origin:center;}.ball:after{content:"";position:absolute;top:var(--ball-top,9px);left:calc(50% - 6px);width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,#e6e4df 38%,#aaa7a1 76%,#5f5c57);border:1px solid #777;box-shadow:0 1px 2px #0009}
     .leader{display:grid;grid-template-columns:34px 1fr auto;gap:9px;align-items:center;padding:9px 0;border-bottom:1px solid #805b4855}.bet-player{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #805b4855}.bet-player:last-child{border-bottom:0}.bet-player strong{color:var(--gold2)}.bet-detail{font-size:12px;color:var(--muted);margin-top:2px}.bet-state{flex:0 0 auto;border-radius:999px;padding:5px 9px;font-size:12px;font-weight:800;white-space:nowrap}.bet-done{background:#1c6047;color:#d9ffdf;border:1px solid #73c99b}.bet-wait{background:#5a3b1b;color:#ffe3ae;border:1px solid #c99a53}.bet-locked{background:#34303a;color:#eee0ff;border:1px solid #9788aa}.bet-progress{height:9px;border-radius:99px;background:#160a10;overflow:hidden;margin:9px 0 14px;border:1px solid #8a5c45}.bet-progress>span{display:block;height:100%;background:linear-gradient(90deg,#4b9d6c,#b7df86);border-radius:99px}.rank{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#9a6b38;color:#fff0cf;font-weight:900}.leader strong{color:var(--gold2)}.leader small{color:var(--muted)}.round-row{display:flex;flex-wrap:wrap;gap:8px}.round-chip{padding:7px 10px;border:1px solid #8a5c45;border-radius:10px;background:#1a0b12;font-size:13px}.hidden{display:none!important}.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);max-width:min(92vw,560px);padding:12px 18px;border-radius:12px;background:#f1d08b;color:#301019;font-weight:800;box-shadow:0 8px 28px #0008;z-index:20;text-align:center}.footer{text-align:center;color:#b99e88;font-size:12px;padding-top:10px}.linkline{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.linkline button{font-size:13px;padding:8px 11px}.prize{color:#a7e6b9;font-weight:800}.error{color:var(--danger)}
-    @media(max-width:800px){.grid{grid-template-columns:1fr}.top{align-items:flex-start}.pill{font-size:11px}.panel{padding:15px}.number-grid{gap:6px}}
+    @media(max-width:800px){.grid{grid-template-columns:1fr}.top{align-items:flex-start}.pill{font-size:11px}.panel{padding:15px}.number-grid{gap:6px}.pocket{transform:rotate(var(--a)) translateY(-39vw) rotate(calc(-1 * var(--a)))}}
     @media(max-width:430px){.wrap{width:calc(100% - 18px);padding-top:12px}.brandmark{width:40px;height:40px}.number-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.num-card{padding:7px 3px}.stepper{gap:2px}.stepper button{flex-basis:23px;padding:4px 0}.stepper input{font-size:12px}.history{font-size:12px}.history th,.history td{padding:7px 3px}}
   </style>
 </head>
@@ -73,6 +54,10 @@
     let draft = {};
     let busy = false;
     const SPIN_MS = 6800;
+    let wheelFrame = 0;
+    let wheelAnimationKey = "";
+    let wheelFinishedKey = "";
+    let wheelFinishTimer = 0;
 
     document.getElementById("rolePill").textContent = role === "host" ? "主持人專用入口" : "玩家入口";
     const esc = (v) => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
@@ -94,17 +79,13 @@
       if (!response.ok) throw new Error(data.error || "連線失敗，請稍後再試");
       return data;
     }
-    function roundRevealReady(s) {
-      if (s?.round?.status !== "settled" || !s.round.settled_at) return false;
-      return Date.now() - new Date(s.round.settled_at).getTime() >= SPIN_MS;
-    }
     function statusText(s) {
       if (!s?.room) return "等待連線";
       if (s.room.status === "waiting") return "等待主持人開始";
       if (s.room.status === "finished") return "八回合結束";
       if (s.round?.status === "betting") return `第 ${s.room.current_round} 回合｜投注中`;
       if (s.round?.status === "locked") return `第 ${s.room.current_round} 回合｜已鎖定，準備開獎`;
-      if (s.round?.status === "settled") return roundRevealReady(s) ? `第 ${s.room.current_round} 回合｜開出 ${s.round.winning_number} 號` : `第 ${s.room.current_round} 回合｜開獎動畫進行中`;
+      if (s.round?.status === "settled") return `第 ${s.room.current_round} 回合｜開出 ${s.round.winning_number} 號`;
       return `第 ${s.room.current_round} / 8 回合`;
     }
     function connectRealtime(topic) {
@@ -180,15 +161,13 @@
       const totalDraft = Object.values(draft).reduce((sum, n) => sum + Number(n || 0), 0);
       const history = state.history || [];
       const thisRoundPayout = history.filter(h => h.round === state.room.current_round && h.payout != null).reduce((sum, h) => sum + Number(h.payout || 0), 0);
-      const revealReady = roundRevealReady(state);
-      const wonThisRound = revealReady && history.some(h => h.round === state.room.current_round && Number(h.payout || 0) > 0);
-      const historyRows = history.length ? history.map(h => {const hidden=h.round===state.room.current_round&&state.round?.status==="settled"&&!revealReady;return `<tr><td>${h.round}</td><td>${h.number} 號</td><td>${h.amount}</td><td>${hidden?"開獎中":h.winning_number ?? "等待"}</td><td>${hidden?"—":h.multiplier == null ? "—" : `${h.multiplier} 倍`}</td><td class="${!hidden&&Number(h.payout || 0)>0?"positive":""}">${hidden||h.payout == null ? "—" : h.payout}</td></tr>`;}).join("") : `<tr><td colspan="6" class="muted">目前還沒有投注紀錄</td></tr>`;
+      const wonThisRound = history.some(h => h.round === state.room.current_round && Number(h.payout || 0) > 0);
+      const historyRows = history.length ? history.map(h => `<tr><td>${h.round}</td><td>${h.number} 號</td><td>${h.amount}</td><td>${h.winning_number ?? "等待"}</td><td>${h.multiplier == null ? "—" : `${h.multiplier} 倍`}</td><td class="${Number(h.payout || 0)>0?"positive":""}">${h.payout == null ? "—" : h.payout}</td></tr>`).join("") : `<tr><td colspan="6" class="muted">目前還沒有投注紀錄</td></tr>`;
       const tiles = Array.from({length:10}, (_,i)=>i+1).map(n => {
         const amount = Number(draft[n] || 0);
         return `<div class="num-card"><strong>${n} 號</strong><div class="stepper"><button type="button" data-minus="${n}" ${!canBet || amount<=0 || busy ? "disabled":""}>−</button><input aria-label="${n}號下注枚數" data-amount="${n}" type="number" min="0" step="1" value="${amount}" ${!canBet || busy ? "disabled":""}><button type="button" data-plus="${n}" ${!canBet || busy || totalDraft>=me.balance ? "disabled":""}>＋</button></div></div>`;
       }).join("");
-      app.innerHTML = `<div class="grid"><div><section class="panel"><div class="statline"><div><div class="muted small">玩家</div><strong>${esc(me.name || "玩家")}</strong></div><div style="text-align:right"><div class="muted small">目前代幣</div><div class="balance">${Number(me.balance ?? 0)} <small>枚</small></div></div></div><div class="status">${esc(statusText(state))}</div>${wonThisRound ? `<p class="positive"><strong>恭喜！本回合返還 ${thisRoundPayout} 枚（含本金）。</strong></p>` : ""}<p class="muted small">每回合可押多個不同號碼，每個有下注的號碼至少 1 枚。精準命中返還 4 倍、相鄰號碼返還 2 倍、同奇偶返還 1 倍，均含本金；每個下注號碼只取最高獎項，各號碼獎金可累加。1 與 10 視為相鄰。</p></section><section class="panel"><h3>設定本回合下注</h3>${canBet ? `<div class="number-grid">${tiles}</div><div class="summary"><span class="muted">本次總下注</span><strong>${totalDraft} / ${Number(me.balance)} 枚</strong></div><button class="wide" id="confirmBet" ${totalDraft<1 || totalDraft>me.balance || busy ? "disabled":""}>${busy ? "處理中…" : "確認下注並扣除點數"}</button>` : `<div class="status">${state.room.status === "waiting" ? "等待主持人開始遊戲。" : state.room.status === "finished" ? "遊戲已結束，感謝參與！" : state.round?.status === "locked" ? "主持人已鎖定投注，請等待開獎。" : state.round?.status === "settled" ? (roundRevealReady(state) ? `本回合開出 ${state.round.winning_number} 號，等待主持人進入下一回合。` : "小球尚未停止，等待開獎結果揭曉。") : "目前無法投注。"}</div>`}</section></div><aside><section class="panel"><h3>我的投注歷程</h3><div style="overflow-x:auto"><table class="history"><thead><tr><th>回合</th><th>投注</th><th>枚數</th><th>開獎</th><th>倍數</th><th>返還</th></tr></thead><tbody>${historyRows}</tbody></table></div></section><section class="panel"><h3>遊戲規則</h3><p class="muted small">初始 20 枚代幣，共 8 回合。未中獎的下注由莊家收回。八回合結束後依最終籌碼排名，前三名獎金比例為 50%、30%、20%；並列時合併名次獎金平均分配。</p></section></aside></div>`;
-      if(state.round?.status==="settled"&&!revealReady){const remaining=Math.max(0,SPIN_MS-(Date.now()-new Date(state.round.settled_at).getTime()));setTimeout(()=>{if(state?.round?.round_no===state.round.round_no)renderPlayer();},remaining+80);}
+      app.innerHTML = `<div class="grid"><div><section class="panel"><div class="statline"><div><div class="muted small">玩家</div><strong>${esc(me.name || "玩家")}</strong></div><div style="text-align:right"><div class="muted small">目前代幣</div><div class="balance">${Number(me.balance ?? 0)} <small>枚</small></div></div></div><div class="status">${esc(statusText(state))}</div>${wonThisRound ? `<p class="positive"><strong>恭喜！本回合返還 ${thisRoundPayout} 枚（含本金）。</strong></p>` : ""}<p class="muted small">每回合可押多個不同號碼，每個有下注的號碼至少 1 枚。精準命中返還 4 倍、相鄰號碼返還 2 倍、同奇偶返還 1 倍，均含本金；每個下注號碼只取最高獎項，各號碼獎金可累加。1 與 10 視為相鄰。</p></section><section class="panel"><h3>設定本回合下注</h3>${canBet ? `<div class="number-grid">${tiles}</div><div class="summary"><span class="muted">本次總下注</span><strong>${totalDraft} / ${Number(me.balance)} 枚</strong></div><button class="wide" id="confirmBet" ${totalDraft<1 || totalDraft>me.balance || busy ? "disabled":""}>${busy ? "處理中…" : "確認下注並扣除點數"}</button>` : `<div class="status">${state.room.status === "waiting" ? "等待主持人開始遊戲。" : state.room.status === "finished" ? "遊戲已結束，感謝參與！" : state.round?.status === "locked" ? "主持人已鎖定投注，請等待開獎。" : state.round?.status === "settled" ? `本回合開出 ${state.round.winning_number} 號，等待主持人進入下一回合。` : "目前無法投注。"}</div>`}</section></div><aside><section class="panel"><h3>我的投注歷程</h3><div style="overflow-x:auto"><table class="history"><thead><tr><th>回合</th><th>投注</th><th>枚數</th><th>開獎</th><th>倍數</th><th>返還</th></tr></thead><tbody>${historyRows}</tbody></table></div></section><section class="panel"><h3>遊戲規則</h3><p class="muted small">初始 20 枚代幣，共 8 回合。未中獎的下注由莊家收回。八回合結束後依最終籌碼排名，前三名獎金比例為 50%、30%、20%；並列時合併名次獎金平均分配。</p></section></aside></div>`;
       app.querySelectorAll("[data-minus]").forEach(btn => btn.addEventListener("click", () => { const n=Number(btn.dataset.minus); draft[n]=Math.max(0,Number(draft[n]||0)-1); render(); }));
       app.querySelectorAll("[data-plus]").forEach(btn => btn.addEventListener("click", () => { const n=Number(btn.dataset.plus); const total=Object.values(draft).reduce((s,v)=>s+Number(v||0),0); if(total<me.balance) draft[n]=Number(draft[n]||0)+1; render(); }));
       app.querySelectorAll("[data-amount]").forEach(input => input.addEventListener("change", () => { const n=Number(input.dataset.amount); const value=Math.max(0,Math.floor(Number(input.value)||0)); const other=Object.entries(draft).reduce((s,[k,v])=>Number(k)===n?s:s+Number(v||0),0); draft[n]=Math.min(value,Math.max(0,me.balance-other)); render(); }));
@@ -214,23 +193,71 @@
       return out;
     }
     function renderWheel(round) {
-      const nums=Array.from({length:10},(_,i)=>i+1).map((n,i)=>`<div class="pocket" style="--a:${i*36}deg">${n}</div>`).join("");
-      const settled=!!round && round.status === "settled" && !!round.winning_number && !!round.settled_at;
-      const elapsed=settled?Math.max(0,Date.now()-new Date(round.settled_at).getTime()):0;
-      // Stable per-round pseudo-random turn count: every refresh/realtime render recreates
-      // the same timeline instead of starting a fresh animation.
-      const seedText=String(round?.settled_at || round?.round_no || "wheel");
-      let seed=0; for(let i=0;i<seedText.length;i++) seed=((seed*31)+seedText.charCodeAt(i))|0;
-      const turns=3+(Math.abs(seed)%5);
-      // Ball makes one uninterrupted clockwise run from the outer track inward.
-      // Final angle aligns the ball with the server-selected winning pocket.
-      const finalAngle=(Number(round?.winning_number||1)-1)*36;
-      const endAngle=turns*360+finalAngle;
-      const active=settled && elapsed<SPIN_MS;
-      const delay=active?`animation-delay:-${elapsed}ms;` : "";
-      const ballStyle=`--ball-end-angle:${endAngle}deg;--ball-end-radius:16%;transform:rotate(${endAngle}deg);${delay}`;
-      const ballClass=active?"ball spinning":"ball";
-      return `<div class="wheelbox"><div class="wheel"><div class="wood-ring"></div><div class="wheel-rotor">${nums}</div><div class="hub"></div><div class="ball-track"><div class="${ballClass}" style="${ballStyle}"></div></div></div></div>`;
+      const nums=Array.from({length:10},(_,i)=>i+1).map((n,i)=>`<div class="pocket" style="--a:${i*36}deg;--pocket:${i===0||i===2||i===4||i===6||i===8?"#a9232b":"#17191a"}">${n}</div>`).join("");
+      if (!round || round.status !== "settled" || !round.winning_number || !round.settled_at) return `<div class="wheelbox"><div class="wheel">${nums}<div class="hub"></div><div class="ball-track"><div class="ball"></div></div></div></div>`;
+      // 每回合固定一個圈數與唯一終點；重新繪製時只依伺服器時間還原進度，不重新播放。
+      const seed=(Number(round.round_no)*17+Number(round.winning_number)*13)%5;
+      const laps=3+seed;
+      const endAngle=laps*360+(Number(round.winning_number)-1)*36;
+      const started=Date.parse(round.settled_at);
+      const elapsed=Number.isFinite(started)?Math.max(0,Date.now()-started):SPIN_MS;
+      const t=Math.min(1,elapsed/SPIN_MS);
+      const eased=1-Math.pow(1-t,3);
+      const angle=endAngle*eased;
+      const top=9+22*eased;
+      return `<div class="wheelbox"><div class="wheel">${nums}<div class="hub"></div><div class="ball-track"><div class="ball" data-wheel-start="${started}" data-wheel-end="${endAngle}" style="transform:rotate(${angle}deg);--ball-top:${top}px"></div></div></div></div>`;
+    }
+    function wheelKey(round) {
+      return round && round.status === "settled" && round.settled_at
+        ? `${round.round_no}:${round.settled_at}:${round.winning_number}` : "";
+    }
+    function syncWheelAnimation(round) {
+      const key = wheelKey(round);
+      if (!key) {
+        if (wheelFrame) cancelAnimationFrame(wheelFrame);
+        if (wheelFinishTimer) clearTimeout(wheelFinishTimer);
+        wheelFrame = 0; wheelFinishTimer = 0;
+        wheelAnimationKey = ""; wheelFinishedKey = "";
+        return;
+      }
+      // 同一回合只建立一條 RAF 動畫；即使即時資料令整個畫面重繪，也不重新啟動。
+      if (wheelAnimationKey === key) return;
+      if (wheelFrame) cancelAnimationFrame(wheelFrame);
+      if (wheelFinishTimer) clearTimeout(wheelFinishTimer);
+      wheelAnimationKey = key;
+      wheelFinishedKey = "";
+      const started = Date.parse(round.settled_at);
+      const n = Number(round.winning_number);
+      const seed = (Number(round.round_no) * 17 + n * 13) % 5;
+      const laps = 3 + seed; // 每回合固定隨機感的 3～7 圈，整段是一條連續減速軌跡
+      const endAngle = laps * 360 + (n - 1) * 36;
+      const tick = () => {
+        if (wheelAnimationKey !== key) { wheelFrame = 0; return; }
+        const ball = app.querySelector(".ball[data-wheel-start]");
+        const elapsed = Math.max(0, Date.now() - started);
+        const t = Math.min(1, elapsed / SPIN_MS);
+        const eased = 1 - Math.pow(1 - t, 3); // 全程單調減速，不反覆加速、不彈跳
+        if (ball) {
+          ball.style.transform = `rotate(${endAngle * eased}deg)`;
+          ball.style.setProperty("--ball-top", `${9 + 22 * eased}px`);
+        }
+        if (t < 1) wheelFrame = requestAnimationFrame(tick);
+        else {
+          // 首次到達唯一終點後鎖定；不再建立第二段「從 1 移到中獎號碼」動畫。
+          if (ball) {
+            ball.style.transform = `rotate(${endAngle}deg)`;
+            ball.style.setProperty("--ball-top", "31px");
+          }
+          wheelFrame = 0;
+          wheelFinishedKey = key;
+        }
+      };
+      tick();
+      const remaining = Math.max(0, SPIN_MS - (Date.now() - started));
+      wheelFinishTimer = setTimeout(() => {
+        if (wheelAnimationKey === key && state?.round && wheelKey(state.round) === key) renderHost();
+        wheelFinishTimer = 0;
+      }, remaining + 100);
     }
     function renderHost() {
       if (!state) return;
@@ -241,16 +268,16 @@
       const removedPlayers=allPlayers.filter(p=>p.is_removed);
       const ranking=state.room.status==="finished"?prizeShares(players):players.map((p,i)=>({...p,rank:i+1}));
       const leaders=ranking.slice(0,5).map((p,i)=>`<div class="leader"><span class="rank">${i+1}</span><div><strong>${esc(p.name)}</strong>${p.is_host?` <small>主持人</small>`:""}<br><small>${Number(p.balance)} 枚</small></div><strong>${state.room.status==="finished"?`獎金 ${Number(p.prize).toFixed(p.prize%1?1:0)}%`:""}</strong></div>`).join("")||`<p class="muted small">尚無玩家加入</p>`;
-      const revealReady=roundRevealReady(state);
-      const rounds=(state.round_history||[]).map(x=>{const hiddenCurrent=x.round===state.room.current_round&&r?.status==="settled"&&!revealReady;const label=hiddenCurrent?"開獎動畫中":x.winning_number?`${x.winning_number} 號`:x.status==="betting"?"投注中":x.status;return `<span class="round-chip">第 ${x.round} 回合：${label}</span>`;}).join("")||`<span class="muted small">尚未開獎</span>`;
-      const winnerNotice=r?.status==="settled"&&revealReady?((state.round_winners||[]).length?`<div class="status">${state.round_winners.map(w=>`恭喜 ${esc(w.name)}！返還 ${Number(w.payout)} 枚（含本金）`).join("；")}</div>`:`<div class="status">本回合沒有玩家獲得返還。</div>`):"";
+      const rounds=(state.round_history||[]).map(x=>`<span class="round-chip">第 ${x.round} 回合：${x.winning_number?`${x.winning_number} 號`:x.status==="betting"?"投注中":x.status}</span>`).join("")||`<span class="muted small">尚未開獎</span>`;
+      const winnerNotice=r?.status==="settled"?((state.round_winners||[]).length?`<div class="status">${state.round_winners.map(w=>`恭喜 ${esc(w.name)}！返還 ${Number(w.payout)} 枚（含本金）`).join("；")}</div>`:`<div class="status">本回合沒有玩家獲得返還。</div>`):"";
       const hostPlayer=state.me?.is_host;
       const betDone=players.filter(p=>p.has_bet).length;
       const betTotal=players.length;
       const betPanel = r ? `<section class="panel"><div class="statline"><h3>玩家下注確認</h3><strong>${betDone} / ${betTotal} 人</strong></div><div class="bet-progress"><span style="width:${betTotal?betDone/betTotal*100:0}%"></span></div><p class="muted small">${r.status==="betting"?"即時更新每位玩家的下注狀態；玩家追加下注會更新原有紀錄。":r.status==="locked"?"投注已鎖定，以下為本回合最終下注狀態。":"本回合下注紀錄。"}</p>${players.map(p=>{const done=!!p.has_bet;const nums=(p.bet_numbers||[]).join("、");const detail=done?`下注號碼：${nums}｜總計 ${Number(p.total_bet||0)} 枚`:"本回合尚未下注";const label=done?"已完成下注":r.status==="betting"?"尚未下注":"未下注";const cls=done?"bet-done":r.status==="betting"?"bet-wait":"bet-locked";return `<div class="bet-player"><div><strong>${esc(p.name)}</strong>${p.is_host?` <small class="muted">主持人</small>`:""}<div class="bet-detail">${detail}</div></div><span class="bet-state ${cls}">${label}</span></div>`;}).join("")||`<p class="muted small">目前沒有有效玩家</p>`}</section>` : `<section class="panel"><h3>玩家下注確認</h3><p class="muted small">遊戲開始後，這裡會逐一顯示每位玩家的下注狀態。</p></section>`;
       const participantLink=`${location.origin}${location.pathname}?role=player#host=${encodeURIComponent(token)}`;
       const playerLink=`${location.origin}${location.pathname}?role=player`;
-      app.innerHTML = `<div class="grid"><div><section class="panel"><div class="statline"><div><h3>主持人控制台</h3><div class="muted small">${esc(statusText(state))}</div></div><span class="pill">${state.room.current_round||0} / 8 回合</span></div>${renderWheel(r)}<div class="status" style="text-align:center">${r?.winning_number&&revealReady?`本回合中獎號碼：${r.winning_number} 號`:r?.status==="settled"?"小球停止後揭曉中獎號碼":"等待主持人開獎"}</div>${winnerNotice}<div class="host-actions">${state.room.status==="waiting"?`<button id="startGame" ${players.length===0?"disabled":""}>開始遊戲</button>`:""}${r?.status==="betting"?`<button id="lockBet">鎖定投注</button>`:""}${r?.status==="locked"?`<button id="drawNow">開始開獎</button>`:""}${r?.status==="settled"&&state.room.status!=="finished"?`<button id="nextRound" ${canNext?"":"disabled"}>${state.room.current_round>=8?"結束遊戲並排名":"進入下一回合"}</button>`:""}<button id="resetGame" class="danger-action">清空玩家及資料</button></div><p class="muted small">清空功能會永久刪除所有玩家、代幣、投注及回合紀錄，並將遊戲重設為等待開始；主持人憑證與遊戲房間會保留。輪盤動畫僅顯示於主持人畫面。開獎結果由伺服器決定，動畫依伺服器時間同步；動畫完成後才能進入下一回合。</p></section>${betPanel}<section class="panel"><h3>玩家管理</h3><p class="muted small">離線玩家仍保留在名單；被剔除後可重新使用該暱稱加入，但會建立全新資料並重新取得 20 枚代幣。</p>${players.map(p=>`<div class="leader"><div class="rank">•</div><div><strong>${esc(p.name)}</strong>${p.is_host?" <small>主持人</small>":""}<br><small>${Number(p.balance)} 枚</small></div>${p.is_host?"":`<button class="remove-player" data-name="${esc(p.name)}" style="padding:6px 9px;font-size:12px;background:linear-gradient(180deg,#f0b0a7,#c85a54);border-color:#e18b7d">剔除</button>`}</div>`).join("")||`<p class="muted small">目前沒有玩家</p>`}${removedPlayers.length?`<p class="muted small" style="margin-top:12px">已剔除：${removedPlayers.map(p=>esc(p.name)).join("、")}</p>`:""}</section><section class="panel"><h3>每回合開獎紀錄</h3><div class="round-row">${rounds}</div></section></div><aside><section class="panel"><h3>前五名排行榜</h3>${leaders}<p class="muted small">排行榜由伺服器資料更新。結束後依籌碼排名，並列者合併名次獎金平均分配。</p></section><section class="panel"><h3>入口網址</h3><p class="muted small">玩家請使用玩家入口；主持人專用網址請勿轉傳。</p><div class="linkline"><button id="copyPlayer">複製玩家入口</button>${hostPlayer?`<button id="copyHostPlayer">複製主持人參賽入口</button>`:""}</div><p class="muted small">${hostPlayer?`主持人已以玩家身分加入，籌碼：${Number(state.me.balance)} 枚。`:"主持人若要參賽，可另開主持人參賽入口；主持人控制台仍維持此畫面。"}</p></section></aside></div>`;
+      app.innerHTML = `<div class="grid"><div><section class="panel"><div class="statline"><div><h3>主持人控制台</h3><div class="muted small">${esc(statusText(state))}</div></div><span class="pill">${state.room.current_round||0} / 8 回合</span></div>${renderWheel(r)}<div class="status" style="text-align:center">${r?.winning_number?`本回合中獎號碼：${r.winning_number} 號`:"等待主持人開獎"}</div>${winnerNotice}<div class="host-actions">${state.room.status==="waiting"?`<button id="startGame" ${players.length===0?"disabled":""}>開始遊戲</button>`:""}${r?.status==="betting"?`<button id="lockBet">鎖定投注</button>`:""}${r?.status==="locked"?`<button id="drawNow">開始開獎</button>`:""}${r?.status==="settled"&&state.room.status!=="finished"?`<button id="nextRound" ${canNext?"":"disabled"}>${state.room.current_round>=8?"結束遊戲並排名":"進入下一回合"}</button>`:""}<button id="resetGame" class="danger-action">清空玩家及資料</button></div><p class="muted small">清空功能會永久刪除所有玩家、代幣、投注及回合紀錄，並將遊戲重設為等待開始；主持人憑證與遊戲房間會保留。輪盤動畫僅顯示於主持人畫面。開獎結果由伺服器決定，動畫依伺服器時間同步；動畫完成後才能進入下一回合。</p></section>${betPanel}<section class="panel"><h3>玩家管理</h3><p class="muted small">離線玩家仍保留在名單；被剔除後可重新使用該暱稱加入，但會建立全新資料並重新取得 20 枚代幣。</p>${players.map(p=>`<div class="leader"><div class="rank">•</div><div><strong>${esc(p.name)}</strong>${p.is_host?" <small>主持人</small>":""}<br><small>${Number(p.balance)} 枚</small></div>${p.is_host?"":`<button class="remove-player" data-name="${esc(p.name)}" style="padding:6px 9px;font-size:12px;background:linear-gradient(180deg,#f0b0a7,#c85a54);border-color:#e18b7d">剔除</button>`}</div>`).join("")||`<p class="muted small">目前沒有玩家</p>`}${removedPlayers.length?`<p class="muted small" style="margin-top:12px">已剔除：${removedPlayers.map(p=>esc(p.name)).join("、")}</p>`:""}</section><section class="panel"><h3>入口網址</h3><p class="muted small">玩家請使用玩家入口；主持人專用網址請勿轉傳。</p><div class="linkline"><button id="copyPlayer">複製玩家入口</button>${hostPlayer?`<button id="copyHostPlayer">複製主持人參賽入口</button>`:""}</div><p class="muted small">${hostPlayer?`主持人已以玩家身分加入，籌碼：${Number(state.me.balance)} 枚。`:"主持人若要參賽，可另開主持人參賽入口；主持人控制台仍維持此畫面。"}</p></section></div><aside><section class="panel"><h3>前五名排行榜</h3>${leaders}<p class="muted small">排行榜由伺服器資料更新。結束後依籌碼排名，並列者合併名次獎金平均分配。</p></section><section class="panel"><h3>每回合開獎紀錄</h3><div class="round-row">${rounds}</div></section></aside></div>`;
+      syncWheelAnimation(r);
       document.getElementById("startGame")?.addEventListener("click",()=>hostAction("start"));
       document.getElementById("lockBet")?.addEventListener("click",()=>hostAction("lock"));
       document.getElementById("drawNow")?.addEventListener("click",()=>hostAction("draw"));
@@ -259,7 +286,6 @@
       app.querySelectorAll(".remove-player").forEach(btn=>btn.addEventListener("click",async()=>{const name=btn.dataset.name;if(!confirm(`確定剔除玩家「${name}」？剔除後可重新使用該暱稱加入，但會建立全新資料並重新取得 20 枚代幣。`))return;try{await api("remove_player",{display_name:name});await refresh();toast(`已剔除 ${name}`);}catch(e){toast(e.message,true);}}));
       document.getElementById("copyPlayer")?.addEventListener("click",()=>copyText(playerLink));
       document.getElementById("copyHostPlayer")?.addEventListener("click",()=>copyText(participantLink));
-      if(r?.status==="settled" && !canNext){const remaining=Math.max(0,SPIN_MS-elapsed);setTimeout(()=>{if(state?.round?.round_no===r.round_no)renderHost();},remaining+80);}
     }
     async function copyText(value){try{await navigator.clipboard.writeText(value);toast("網址已複製");}catch{toast(value);}}
     async function hostAction(action){if(busy)return;busy=true;try{await api(action);await refresh();toast(action==="draw"?"伺服器已完成開獎，輪盤動畫開始。":action==="reset"?"已清空所有玩家及遊戲資料，遊戲已重設。":"操作成功");}catch(e){toast(e.message,true);await refresh();}finally{busy=false;}}
