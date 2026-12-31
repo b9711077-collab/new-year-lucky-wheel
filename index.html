@@ -27,10 +27,11 @@
     .ball-track{position:absolute;inset:0;border-radius:50%;pointer-events:none;z-index:8}
     .ball{position:absolute;inset:0;border-radius:50%;transform-origin:center}
     .ball:after{content:"";position:absolute;top:19%;left:calc(50% - 8px);width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 28% 22%,#fff 0 13%,#f8f5ec 28%,#c8c5bd 68%,#696760 100%);border:1px solid #fff9;box-shadow:0 4px 6px #000c,0 0 10px #fff9, inset -2px -2px 3px #7778}
+    /* 單段連續減速：白球從外圈起跑，後段平順內縮；不做彈跳或二次加速 */
     .ball.spinning{animation:ballOrbit var(--ball-duration,6800ms) cubic-bezier(.12,.78,.18,1) both;animation-delay:var(--spin-delay,0ms)}
-    .ball.spinning:after{animation:ballSettle var(--ball-duration,6800ms) cubic-bezier(.12,.78,.18,1) both;animation-delay:var(--spin-delay,0ms)}
+    .ball.spinning:after{animation:ballInward var(--ball-duration,6800ms) cubic-bezier(.12,.78,.18,1) both;animation-delay:var(--spin-delay,0ms)}
     @keyframes ballOrbit{from{transform:rotate(0deg)}to{transform:rotate(var(--ball-end-angle))}}
-    @keyframes ballSettle{0%,72%{top:19%;transform:scale(1)}80%{top:20.5%;transform:scale(.96)}86%{top:19.5%;transform:scale(1.03)}92%{top:22%;transform:scale(.94)}96%{top:20.5%;transform:scale(1.02)}100%{top:21%;transform:scale(1)}}
+    @keyframes ballInward{0%,58%{top:10%;transform:scale(1)}78%{top:13%;transform:scale(1)}100%{top:21%;transform:scale(1)}}
     @media(max-width:800px){.wheel{width:min(82vw,390px)}}
     .leader{display:grid;grid-template-columns:34px 1fr auto;gap:9px;align-items:center;padding:9px 0;border-bottom:1px solid #805b4855}.bet-player{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #805b4855}.bet-player:last-child{border-bottom:0}.bet-player strong{color:var(--gold2)}.bet-detail{font-size:12px;color:var(--muted);margin-top:2px}.bet-state{flex:0 0 auto;border-radius:999px;padding:5px 9px;font-size:12px;font-weight:800;white-space:nowrap}.bet-done{background:#1c6047;color:#d9ffdf;border:1px solid #73c99b}.bet-wait{background:#5a3b1b;color:#ffe3ae;border:1px solid #c99a53}.bet-locked{background:#34303a;color:#eee0ff;border:1px solid #9788aa}.bet-progress{height:9px;border-radius:99px;background:#160a10;overflow:hidden;margin:9px 0 14px;border:1px solid #8a5c45}.bet-progress>span{display:block;height:100%;background:linear-gradient(90deg,#4b9d6c,#b7df86);border-radius:99px}.rank{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#9a6b38;color:#fff0cf;font-weight:900}.leader strong{color:var(--gold2)}.leader small{color:var(--muted)}.round-row{display:flex;flex-wrap:wrap;gap:8px}.round-chip{padding:7px 10px;border:1px solid #8a5c45;border-radius:10px;background:#1a0b12;font-size:13px}.hidden{display:none!important}.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);max-width:min(92vw,560px);padding:12px 18px;border-radius:12px;background:#f1d08b;color:#301019;font-weight:800;box-shadow:0 8px 28px #0008;z-index:20;text-align:center}.footer{text-align:center;color:#b99e88;font-size:12px;padding-top:10px}.linkline{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.linkline button{font-size:13px;padding:8px 11px}.prize{color:#a7e6b9;font-weight:800}.error{color:var(--danger)}
     @media(max-width:800px){.grid{grid-template-columns:1fr}.top{align-items:flex-start}.pill{font-size:11px}.panel{padding:15px}.number-grid{gap:6px}}
@@ -221,9 +222,9 @@
       // then eases continuously to the winning pocket without restarting or re-accelerating.
       const stamp=String(round?.settled_at||"");
       const seed=stamp.split("").reduce((v,ch)=>((v*31+ch.charCodeAt(0))>>>0),7);
-      const laps=3+(seed%5); // 3–7 complete laps, stable across rerenders
+      const laps=3+(seed%5); // 每回合穩定隨機 3–7 圈，不因畫面重繪而改變
       const pocketOffset=(Number(round?.winning_number||1)-1)*36;
-      const smallOffset=((seed>>>4)%9)-4; // a slight, natural offset within the winning pocket
+      const smallOffset=((seed>>>4)%9)-4; // 落點在中獎格內自然微偏，不必正壓數字
       const ballEnd=laps*360+pocketOffset+smallOffset;
       const elapsed=settled?Math.max(0,Date.now()-new Date(round.settled_at).getTime()):0;
       const delay=Math.min(elapsed,SPIN_MS);
