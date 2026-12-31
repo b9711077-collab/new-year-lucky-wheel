@@ -22,9 +22,9 @@
     .pocket:nth-child(1){--pocket:#a9232b;--pocket-hi:#e34b3f}.pocket:nth-child(2){--pocket:#151a1b;--pocket-hi:#454b48}.pocket:nth-child(3){--pocket:#a9232b;--pocket-hi:#e34b3f}.pocket:nth-child(4){--pocket:#151a1b;--pocket-hi:#454b48}.pocket:nth-child(5){--pocket:#a9232b;--pocket-hi:#e34b3f}.pocket:nth-child(6){--pocket:#151a1b;--pocket-hi:#454b48}.pocket:nth-child(7){--pocket:#a9232b;--pocket-hi:#e34b3f}.pocket:nth-child(8){--pocket:#151a1b;--pocket-hi:#454b48}.pocket:nth-child(9){--pocket:#a9232b;--pocket-hi:#e34b3f}.pocket:nth-child(10){--pocket:#151a1b;--pocket-hi:#454b48}
     .hub{position:absolute;left:50%;top:50%;width:22%;height:22%;margin:-11%;border-radius:50%;background:radial-gradient(circle at 30% 23%,#fff4cf 0 5%,#e8b65d 24%,#9d5b25 55%,#4b210e 72%,#e9bd6c 78%,#6c3216 100%);border:4px solid #f4d28a;box-shadow:inset 0 0 10px #fff8,0 6px 14px #000c;z-index:6}
     .hub:before{content:"";position:absolute;inset:28%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff4cb,#c98735 65%,#633014);box-shadow:0 1px 5px #0009;z-index:2}
-    .hub:after{content:"";position:absolute;left:50%;top:50%;width:175%;height:24%;transform:translate(-50%,-50%) rotate(-18deg);border-radius:99px;background:linear-gradient(180deg,#fff0b0 0,#d99b3d 28%,#8a4b1c 55%,#f5d17c 78%,#9b5b24 100%);border:1px solid #ffe7a3;box-shadow:0 3px 6px #0009;z-index:1}
+    .spokes{position:absolute;inset:0;border-radius:50%;z-index:4;pointer-events:none;background:repeating-conic-gradient(from -1deg,#8d4b20 0deg 2.2deg,#e0ad63 2.2deg 3.1deg,transparent 3.1deg 90deg);-webkit-mask:radial-gradient(circle,transparent 0 3%,#000 5% 20%,transparent 21%);mask:radial-gradient(circle,transparent 0 3%,#000 5% 20%,transparent 21%);filter:drop-shadow(0 1px 2px #0009)}
     .ball-track{position:absolute;inset:0;border-radius:50%;pointer-events:none;z-index:8}
-    .ball{position:absolute;inset:0;border-radius:50%;transform-origin:center}
+    .ball{position:absolute;inset:0;border-radius:50%;transform-origin:center;will-change:transform}
     .ball:after{content:"";position:absolute;top:var(--ball-end-radius,16%);left:calc(50% - 8px);width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 28% 22%,#fff 0 13%,#f8f5ec 28%,#c8c5bd 68%,#696760 100%);border:1px solid #fff9;box-shadow:0 4px 6px #000c,0 0 10px #fff9, inset -2px -2px 3px #7778}
     /* 白球只由單一 JS 時間軸控制；不使用互相競爭的 CSS 動畫。 */
     @media(max-width:800px){.wheel{width:min(82vw,390px)}}
@@ -238,14 +238,18 @@
       const motion = wheelMotion(round);
       const key = wheelKey(round);
       const data = key ? `data-wheel-start="${motion.started}" data-wheel-key="${esc(key)}"` : "";
-      return `<div class="wheelbox"><div class="wheel"><div class="wood-ring"></div><div class="wheel-rotor">${nums}</div><div class="hub"></div><div class="ball-track"><div class="ball" ${data} style="transform:rotate(${motion.angle}deg);--ball-end-radius:${motion.top}%"></div></div></div></div>`;
+      return `<div class="wheelbox"><div class="wheel"><div class="wood-ring"></div><div class="wheel-rotor">${nums}<div class="spokes"></div></div><div class="hub"></div><div class="ball-track"><div class="ball" ${data} style="transform:rotate(${motion.angle}deg);--ball-end-radius:${motion.top}%"></div></div></div></div>`;
     }
     function syncWheelAnimation(round) {
       const key = wheelKey(round);
-      if (!key || key === wheelAnimationKey) return;
-      if (wheelFrame) cancelAnimationFrame(wheelFrame);
-      if (wheelFinishTimer) clearTimeout(wheelFinishTimer);
-      wheelAnimationKey = key;
+      if (!key) return;
+      // Same round + active RAF means this is only a realtime redraw: never create a second loop.
+      if (key === wheelAnimationKey && wheelFrame) return;
+      if (key !== wheelAnimationKey) {
+        if (wheelFrame) cancelAnimationFrame(wheelFrame);
+        if (wheelFinishTimer) clearTimeout(wheelFinishTimer);
+        wheelAnimationKey = key;
+      }
       const motion = wheelMotion(round);
       const started = motion.started;
       const n = Number(round.winning_number);
@@ -255,20 +259,27 @@
       const endAngle = (3 + (Math.abs(seed) % 5)) * 360 + (n - 1) * 36;
       const elapsedNow = Math.max(0, Date.now() - started);
       const remaining = Math.max(0, SPIN_MS - elapsedNow);
-      // 已經結束的回合只顯示靜止終點，絕不補播。
-      if (remaining === 0) return;
+      // A completed round is rendered statically; never replay it after refresh.
+      if (remaining === 0) {
+        wheelFrame = 0;
+        return;
+      }
       const tick = () => {
-        if (wheelAnimationKey !== key) { wheelFrame = 0; return; }
-        const ball = app.querySelector('.ball[data-wheel-start]');
+        if (wheelAnimationKey !== key || !state?.round || wheelKey(state.round) !== key) {
+          wheelFrame = 0;
+          return;
+        }
         const elapsed = Math.max(0, Date.now() - started);
         const t = Math.min(1, elapsed / SPIN_MS);
-        const eased = 1 - Math.pow(1 - t, 3);
+        const eased = 1 - Math.pow(1 - t, 3); // one continuous, monotonic deceleration
+        const ball = app.querySelector('.ball[data-wheel-start]');
         if (ball) {
           ball.style.transform = `rotate(${endAngle * eased}deg)`;
           ball.style.setProperty('--ball-end-radius', `${8 + 8 * eased}%`);
         }
-        if (t < 1) wheelFrame = requestAnimationFrame(tick);
-        else {
+        if (t < 1) {
+          wheelFrame = requestAnimationFrame(tick);
+        } else {
           if (ball) {
             ball.style.transform = `rotate(${endAngle}deg)`;
             ball.style.setProperty('--ball-end-radius', '16%');
@@ -276,12 +287,21 @@
           wheelFrame = 0;
         }
       };
-      tick();
-      // 每個回合只安排一次完成刷新；即時更新重繪不會重複建立計時器。
-      wheelFinishTimer = setTimeout(() => {
-        wheelFinishTimer = 0;
-        if (wheelAnimationKey === key && state?.round && wheelKey(state.round) === key) renderHost();
-      }, remaining + 100);
+      // Immediately position from elapsed server time, then animate the remaining interval.
+      const t0 = Math.min(1, elapsedNow / SPIN_MS);
+      const eased0 = 1 - Math.pow(1 - t0, 3);
+      const firstBall = app.querySelector('.ball[data-wheel-start]');
+      if (firstBall) {
+        firstBall.style.transform = `rotate(${endAngle * eased0}deg)`;
+        firstBall.style.setProperty('--ball-end-radius', `${8 + 8 * eased0}%`);
+      }
+      wheelFrame = requestAnimationFrame(tick);
+      if (!wheelFinishTimer) {
+        wheelFinishTimer = setTimeout(() => {
+          wheelFinishTimer = 0;
+          if (wheelAnimationKey === key && state?.round && wheelKey(state.round) === key) renderHost();
+        }, remaining + 100);
+      }
     }
     function renderHost() {
       if (!state) return;
@@ -301,7 +321,7 @@
       const betPanel = r ? `<section class="panel"><div class="statline"><h3>玩家下注確認</h3><strong>${betDone} / ${betTotal} 人</strong></div><div class="bet-progress"><span style="width:${betTotal?betDone/betTotal*100:0}%"></span></div><p class="muted small">${r.status==="betting"?"即時更新每位玩家的下注狀態；玩家追加下注會更新原有紀錄。":r.status==="locked"?"投注已鎖定，以下為本回合最終下注狀態。":"本回合下注紀錄。"}</p>${players.map(p=>{const done=!!p.has_bet;const nums=(p.bet_numbers||[]).join("、");const detail=done?`下注號碼：${nums}｜總計 ${Number(p.total_bet||0)} 枚`:"本回合尚未下注";const label=done?"已完成下注":r.status==="betting"?"尚未下注":"未下注";const cls=done?"bet-done":r.status==="betting"?"bet-wait":"bet-locked";return `<div class="bet-player"><div><strong>${esc(p.name)}</strong>${p.is_host?` <small class="muted">主持人</small>`:""}<div class="bet-detail">${detail}</div></div><span class="bet-state ${cls}">${label}</span></div>`;}).join("")||`<p class="muted small">目前沒有有效玩家</p>`}</section>` : `<section class="panel"><h3>玩家下注確認</h3><p class="muted small">遊戲開始後，這裡會逐一顯示每位玩家的下注狀態。</p></section>`;
       const participantLink=`${location.origin}${location.pathname}?role=player#host=${encodeURIComponent(token)}`;
       const playerLink=`${location.origin}${location.pathname}?role=player`;
-      app.innerHTML = `<div class="grid"><div><section class="panel"><div class="statline"><div><h3>主持人控制台</h3><div class="muted small">${esc(statusText(state))}</div></div><span class="pill">${state.room.current_round||0} / 8 回合</span></div>${renderWheel(r)}<div class="status" style="text-align:center">${r?.winning_number&&revealReady?`本回合中獎號碼：${r.winning_number} 號`:r?.status==="settled"?"小球停止後揭曉中獎號碼":"等待主持人開獎"}</div>${winnerNotice}<div class="host-actions">${state.room.status==="waiting"?`<button id="startGame" ${players.length===0?"disabled":""}>開始遊戲</button>`:""}${r?.status==="betting"?`<button id="lockBet">鎖定投注</button>`:""}${r?.status==="locked"?`<button id="drawNow">開始開獎</button>`:""}${r?.status==="settled"&&state.room.status!=="finished"?`<button id="nextRound" ${canNext?"":"disabled"}>${state.room.current_round>=8?"結束遊戲並排名":"進入下一回合"}</button>`:""}<button id="resetGame" class="danger-action">清空玩家及資料</button></div><p class="muted small">清空功能會永久刪除所有玩家、代幣、投注及回合紀錄，並將遊戲重設為等待開始；主持人憑證與遊戲房間會保留。輪盤動畫僅顯示於主持人畫面。開獎結果由伺服器決定，動畫依伺服器時間同步；動畫完成後才能進入下一回合。</p></section>${betPanel}<section class="panel"><h3>玩家管理</h3><p class="muted small">離線玩家仍保留在名單；被剔除後可重新使用該暱稱加入，但會建立全新資料並重新取得 20 枚代幣。</p>${players.map(p=>`<div class="leader"><div class="rank">•</div><div><strong>${esc(p.name)}</strong>${p.is_host?" <small>主持人</small>":""}<br><small>${Number(p.balance)} 枚</small></div>${p.is_host?"":`<button class="remove-player" data-name="${esc(p.name)}" style="padding:6px 9px;font-size:12px;background:linear-gradient(180deg,#f0b0a7,#c85a54);border-color:#e18b7d">剔除</button>`}</div>`).join("")||`<p class="muted small">目前沒有玩家</p>`}${removedPlayers.length?`<p class="muted small" style="margin-top:12px">已剔除：${removedPlayers.map(p=>esc(p.name)).join("、")}</p>`:""}</section><section class="panel"><h3>入口網址</h3><p class="muted small">玩家請使用玩家入口；主持人專用網址請勿轉傳。</p><div class="linkline"><button id="copyPlayer">複製玩家入口</button>${hostPlayer?`<button id="copyHostPlayer">複製主持人參賽入口</button>`:""}</div><p class="muted small">${hostPlayer?`主持人已以玩家身分加入，籌碼：${Number(state.me.balance)} 枚。`:"主持人若要參賽，可另開主持人參賽入口；主持人控制台仍維持此畫面。"}</p></section></div><aside><section class="panel"><h3>前五名排行榜</h3>${leaders}<p class="muted small">排行榜由伺服器資料更新。結束後依籌碼排名，並列者合併名次獎金平均分配。</p></section><section class="panel"><h3>每回合開獎紀錄</h3><div class="round-row">${rounds}</div></section></aside></div>`;
+      app.innerHTML = `<div class="grid"><div><section class="panel"><div class="statline"><div><h3>主持人控制台</h3><div class="muted small">${esc(statusText(state))}</div></div><span class="pill">${state.room.current_round||0} / 8 回合</span></div>${renderWheel(r)}<div class="status" style="text-align:center">${r?.winning_number&&revealReady?`本回合中獎號碼：${r.winning_number} 號`:r?.status==="settled"?"小球停止後揭曉中獎號碼":"等待主持人開獎"}</div>${winnerNotice}<div class="host-actions">${state.room.status==="waiting"?`<button id="startGame" ${players.length===0?"disabled":""}>開始遊戲</button>`:""}${r?.status==="betting"?`<button id="lockBet">鎖定投注</button>`:""}${r?.status==="locked"?`<button id="drawNow">開始開獎</button>`:""}${r?.status==="settled"&&state.room.status!=="finished"?`<button id="nextRound" ${canNext?"":"disabled"}>${state.room.current_round>=8?"結束遊戲並排名":"進入下一回合"}</button>`:""}<button id="resetGame" class="danger-action">清空玩家及資料</button></div><p class="muted small">清空功能會永久刪除所有玩家、代幣、投注及回合紀錄，並將遊戲重設為等待開始；主持人憑證與遊戲房間會保留。輪盤動畫僅顯示於主持人畫面。開獎結果由伺服器決定，動畫依伺服器時間同步；動畫完成後才能進入下一回合。</p></section>${betPanel}<section class="panel"><h3>玩家管理</h3><p class="muted small">離線玩家仍保留在名單；被剔除後可重新使用該暱稱加入，但會建立全新資料並重新取得 20 枚代幣。</p>${players.map(p=>`<div class="leader"><div class="rank">•</div><div><strong>${esc(p.name)}</strong>${p.is_host?" <small>主持人</small>":""}<br><small>${Number(p.balance)} 枚</small></div>${p.is_host?"":`<button class="remove-player" data-name="${esc(p.name)}" style="padding:6px 9px;font-size:12px;background:linear-gradient(180deg,#f0b0a7,#c85a54);border-color:#e18b7d">剔除</button>`}</div>`).join("")||`<p class="muted small">目前沒有玩家</p>`}${removedPlayers.length?`<p class="muted small" style="margin-top:12px">已剔除：${removedPlayers.map(p=>esc(p.name)).join("、")}</p>`:""}</section><section class="panel"><h3>每回合開獎紀錄</h3><div class="round-row">${rounds}</div></section></div><aside><section class="panel"><h3>前五名排行榜</h3>${leaders}<p class="muted small">排行榜由伺服器資料更新。結束後依籌碼排名，並列者合併名次獎金平均分配。</p></section><section class="panel"><h3>入口網址</h3><p class="muted small">玩家請使用玩家入口；主持人專用網址請勿轉傳。</p><div class="linkline"><button id="copyPlayer">複製玩家入口</button>${hostPlayer?`<button id="copyHostPlayer">複製主持人參賽入口</button>`:""}</div><p class="muted small">${hostPlayer?`主持人已以玩家身分加入，籌碼：${Number(state.me.balance)} 枚。`:"主持人若要參賽，可另開主持人參賽入口；主持人控制台仍維持此畫面。"}</p></section></aside></div>`;
       syncWheelAnimation(r);
       document.getElementById("startGame")?.addEventListener("click",()=>hostAction("start"));
       document.getElementById("lockBet")?.addEventListener("click",()=>hostAction("lock"));
